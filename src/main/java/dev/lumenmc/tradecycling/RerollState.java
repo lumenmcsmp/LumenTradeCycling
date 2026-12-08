@@ -1,4 +1,4 @@
-package dev.leivur.traderollfinder;
+package dev.lumenmc.tradecycling;
 
 public enum RerollState {
     IDLE,

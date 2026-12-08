@@ -1,4 +1,4 @@
-package dev.leivur.traderollfinder;
+package dev.lumenmc.tradecycling;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;

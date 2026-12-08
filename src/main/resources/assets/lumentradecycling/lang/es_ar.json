@@ -1,0 +1,21 @@
+{
+  "commands.lumentradecycling.start.no-trade-open": "Tenés que tener un menú de trades abierto para empezar a buscar.",
+  "commands.lumentradecycling.start.success": "Buscando %s %s...",
+  "commands.lumentradecycling.stop.success": "Búsqueda detenida.",
+  "commands.lumentradecycling.stop.screen-closed": "Se cerró el menú de trades, la búsqueda se detuvo.",
+  "commands.lumentradecycling.cannot-cycle": "No se puede reiniciar este trade ahora (el aldeano tiene XP acumulada o no tiene puesto de trabajo). Búsqueda detenida.",
+  "commands.lumentradecycling.found": "¡Encontré %s %s en el slot %s después de %s reinicios!",
+  "commands.lumentradecycling.status.idle": "No se está buscando.",
+  "commands.lumentradecycling.status.searching": "Buscando %s %s (%s reinicios hasta ahora)",
+  "lumentradecycling.actionbar.status": "Reiniciando trades... (%s intentos)",
+  "lumentradecycling.actionbar.found": "¡Lo encontré!",
+  "gui.lumentradecycling.title": "Buscador de trades",
+  "gui.lumentradecycling.search": "Buscar encantamientos...",
+  "gui.lumentradecycling.level": "Nivel:",
+  "gui.lumentradecycling.max-price": "Precio máx.:",
+  "gui.lumentradecycling.start": "Empezar búsqueda",
+  "gui.lumentradecycling.stop": "Parar",
+  "gui.lumentradecycling.button.stop": "Parar reinicios",
+  "gui.lumentradecycling.button.open": "Buscar un encantamiento",
+  "gui.lumentradecycling.screen_button": "Buscador de trades"
+}

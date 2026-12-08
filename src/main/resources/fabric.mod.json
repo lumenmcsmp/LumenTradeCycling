@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "trade_cycling_finder",
+  "id": "lumentradecycling",
   "version": "${version}",
-  "name": "Trade Reroll Finder",
+  "name": "Lumen Trade Cycling",
   "description": "Automatically rerolls a merchant's trades (via Trade Cycling) until a chosen enchantment and level shows up.\n\nReport issues to: https://github.com/lumenmcsmp/TradeCyclingFinder/issues",
   "authors": [
     "LumenMC"
@@ -12,22 +12,22 @@
     "sources": "https://github.com/lumenmcsmp/TradeCyclingFinder",
     "issues": "https://github.com/lumenmcsmp/TradeCyclingFinder/issues"
   },
-  "icon": "assets/trade_cycling_finder/icon.png",
+  "icon": "assets/lumentradecycling/icon.png",
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.leivur.traderollfinder.TradeRerollFinderMod"
+      "dev.lumenmc.tradecycling.LumenTradeCyclingMod"
     ]
   },
   "mixins": [
-    "trade_cycling_finder.mixins.json"
+    "lumentradecycling.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.19.3",
     "fabric-api": "*",
     "minecraft": "26.3.x",
     "trade_cycling": ">=${trade_cycling_version}",
-    "leivurui": ">=0.2.0"
+    "lumenui": ">=0.3.0"
   }
 }

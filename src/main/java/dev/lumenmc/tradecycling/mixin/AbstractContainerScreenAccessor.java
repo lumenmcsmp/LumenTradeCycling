@@ -1,4 +1,4 @@
-package dev.leivur.traderollfinder.mixin;
+package dev.lumenmc.tradecycling.mixin;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;

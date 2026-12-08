@@ -1,6 +1,6 @@
-package dev.leivur.traderollfinder.gui;
+package dev.lumenmc.tradecycling.gui;
 
-import dev.leivur.traderollfinder.RerollFinder;
+import dev.lumenmc.tradecycling.RerollFinder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -33,10 +33,10 @@ public class RerollButton extends AbstractButton {
     private void refreshState() {
         if (RerollFinder.isSearching()) {
             setMessage(Component.literal("X").withStyle(ChatFormatting.RED));
-            tooltipText = Component.translatable("gui.trade_cycling_finder.button.stop");
+            tooltipText = Component.translatable("gui.lumentradecycling.button.stop");
         } else {
             setMessage(Component.literal("?").withStyle(ChatFormatting.AQUA));
-            tooltipText = Component.translatable("gui.trade_cycling_finder.button.open");
+            tooltipText = Component.translatable("gui.lumentradecycling.button.open");
         }
     }
 
@@ -52,7 +52,7 @@ public class RerollButton extends AbstractButton {
     @Override
     public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         refreshState();
-        var palette = dev.leivur.ui.theme.ThemeRegistry.current().palette();
+        var palette = dev.lumenmc.ui.theme.ThemeRegistry.current().palette();
         int bg = (RerollFinder.isSearching() ? palette.negative() : palette.positive()) & 0x00FFFFFF | 0x60000000;
         guiGraphics.fill(getX(), getY(), getX() + WIDTH, getY() + HEIGHT, bg);
         guiGraphics.centeredText(Minecraft.getInstance().font, getMessage(),

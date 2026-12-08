@@ -1,6 +1,6 @@
-# Trade Reroll Finder
+# Lumen Trade Cycling
 
-![Trade Reroll Finder](docs/thumbnail.png)
+![Lumen Trade Cycling](docs/thumbnail.png)
 
 **Report issues to:** https://github.com/lumenmcsmp/TradeCyclingFinder/issues
 
@@ -9,7 +9,7 @@ shows up. A client-side Fabric mod for Minecraft 26.3 (Java 25).
 
 > **Fork / improvement of [Trade Cycling](https://github.com/henkelmax/trade-cycling).**
 > Trade Cycling lets you refresh a villager's trades for free, one click at a
-> time. Trade Reroll Finder builds on that: it drives Trade Cycling's reroll
+> time. Lumen Trade Cycling builds on that: it drives Trade Cycling's reroll
 > packet automatically and stops when the offer you want appears, so you no
 > longer have to mash the cycle button and read every offer yourself.
 > It does not bundle or copy Trade Cycling's code. It requires Trade Cycling
@@ -18,6 +18,11 @@ shows up. A client-side Fabric mod for Minecraft 26.3 (Java 25).
 Same end goal as [LibrarianTradeFinder](https://github.com/Greeenman999/LibrarianTradeFinder),
 but the reroll is done through Trade Cycling instead of the lectern
 break/place trick.
+
+> **Renamed from Trade Reroll Finder (TradeCyclingFinder) in 0.3.0.** New mod id
+> `lumentradecycling`, package `dev.lumenmc.tradecycling`, jar `lumentradecycling-*.jar`.
+> Remove the old `trade-cycling-finder` jar. The mod has no config file, so nothing
+> to migrate; positions of the screen button saved under the old id are reset.
 
 ## What it adds over Trade Cycling
 
@@ -43,7 +48,7 @@ enchanted book you asked for. No lectern breaking, no axe durability loss,
 no villager teleporting - just the vanilla trade GUI, rerolled as fast as
 the server reasonably allows.
 
-**Trade Cycling and [LeivurUI](https://github.com/lumenmcsmp/LeivurUI) (0.1.8 or newer) are hard dependencies** - install all three. Works for any
+**Trade Cycling and [LumenUI](https://github.com/lumenmcsmp/LumenUI) (0.3.0 or newer) are hard dependencies** - install all three. Works for any
 villager profession, not just librarians (whatever trade slot can hold the
 enchanted book you're after).
 
@@ -72,7 +77,7 @@ scripting over a command block, or just preferring typing):
 /trf status
 ```
 
-`/tradefinder`/`/traderollfinder` both alias to the same commands (`/trf`
+`/lumentradecycling` (and the legacy `/traderollfinder`) alias to the same commands (`/trf`
 is the short form). Note these can't actually be typed while the trade
 screen has focus - use the in-GUI button for that case.
 
@@ -91,7 +96,7 @@ Cycling jar from Modrinth's maven).
 Single Fabric module (client environment only - no server-side code needed,
 since Trade Cycling already provides the server logic):
 
-- `TradeRerollFinderMod` - client mod entrypoint; registers commands, the
+- `LumenTradeCyclingMod` - client mod entrypoint; registers commands, the
   tick loop, and injects `RerollButton` into every opened `MerchantScreen`.
 - `RerollFinder` - the actual search/reroll/match state machine (now with
   a time-based 250ms cooldown between reroll packets).
@@ -116,5 +121,5 @@ since Trade Cycling already provides the server logic):
 - [LibrarianTradeFinder](https://github.com/Greeenman999/LibrarianTradeFinder)
   by Greeenman999: inspiration for the enchantment search workflow.
 
-Trade Reroll Finder's own code is released under the [MIT License](LICENSE).
+Lumen Trade Cycling's own code is released under the [MIT License](LICENSE).
 Trade Cycling is a separate project under its own terms.

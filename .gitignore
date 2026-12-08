@@ -6,5 +6,5 @@ out/
 run/
 classes/
 
-# LeivurUI jar (distributed separately, never committed)
-/libs/leivurui-*.jar
+# LumenUI jar (distributed separately, never committed)
+/libs/lumenui-*.jar

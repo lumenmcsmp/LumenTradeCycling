@@ -1,4 +1,4 @@
-package dev.leivur.traderollfinder;
+package dev.lumenmc.tradecycling;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -16,7 +16,8 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 public class Commands {
 
     public static void registerCommands() {
-        register("traderollfinder");
+        register("lumentradecycling");
+        register("traderollfinder"); // legacy alias
         register("trf");
     }
 
@@ -60,10 +61,10 @@ public class Commands {
 
     private static Component statusMessage() {
         if (RerollFinder.state == RerollState.IDLE || RerollFinder.targetEnchantment == null) {
-            return Component.translatable("commands.trade_cycling_finder.status.idle")
+            return Component.translatable("commands.lumentradecycling.status.idle")
                     .withStyle(style -> style.withColor(TextColor.fromLegacyFormat(ChatFormatting.GRAY)));
         }
-        return Component.translatable("commands.trade_cycling_finder.status.searching",
+        return Component.translatable("commands.lumentradecycling.status.searching",
                         RerollFinder.targetEnchantment.value().description().getString(),
                         RerollFinder.targetLevel, RerollFinder.tries)
                 .withStyle(style -> style.withColor(TextColor.fromLegacyFormat(ChatFormatting.YELLOW)));

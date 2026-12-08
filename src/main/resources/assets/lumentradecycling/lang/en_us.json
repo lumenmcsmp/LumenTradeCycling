@@ -1,0 +1,21 @@
+{
+  "commands.lumentradecycling.start.no-trade-open": "You need to have a trade menu open to start searching.",
+  "commands.lumentradecycling.start.success": "Searching for %s %s...",
+  "commands.lumentradecycling.stop.success": "Stopped searching.",
+  "commands.lumentradecycling.stop.screen-closed": "Trade menu was closed, search stopped.",
+  "commands.lumentradecycling.cannot-cycle": "Can't reroll this trade right now (trader has banked XP or has no job site). Search stopped.",
+  "commands.lumentradecycling.found": "Found %s %s in slot %s after %s rerolls!",
+  "commands.lumentradecycling.status.idle": "Not searching.",
+  "commands.lumentradecycling.status.searching": "Searching for %s %s (%s rerolls so far)",
+  "lumentradecycling.actionbar.status": "Rerolling trades... (%s tries)",
+  "lumentradecycling.actionbar.found": "Found it!",
+  "gui.lumentradecycling.title": "Lumen Trade Cycling",
+  "gui.lumentradecycling.search": "Search enchantments...",
+  "gui.lumentradecycling.level": "Level:",
+  "gui.lumentradecycling.max-price": "Max price:",
+  "gui.lumentradecycling.start": "Start search",
+  "gui.lumentradecycling.stop": "Stop",
+  "gui.lumentradecycling.button.stop": "Stop rerolling",
+  "gui.lumentradecycling.button.open": "Search for an enchantment",
+  "gui.lumentradecycling.screen_button": "Lumen Trade Cycling"
+}

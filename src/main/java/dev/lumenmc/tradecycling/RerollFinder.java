@@ -1,4 +1,4 @@
-package dev.leivur.traderollfinder;
+package dev.lumenmc.tradecycling;
 
 import de.maxhenkel.tradecycling.net.CycleTradesPacket;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -52,7 +52,7 @@ public class RerollFinder {
         }
         if (!(player.containerMenu instanceof MerchantMenu menu)) {
             HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.RED,
-                    "commands.trade_cycling_finder.start.no-trade-open"));
+                    "commands.lumentradecycling.start.no-trade-open"));
             return false;
         }
 
@@ -65,7 +65,7 @@ public class RerollFinder {
         state = RerollState.SEARCHING;
 
         HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN,
-                "commands.trade_cycling_finder.start.success",
+                "commands.lumentradecycling.start.success",
                 enchantment.value().description().getString(), targetLevel));
 
         checkOffers(menu);
@@ -75,7 +75,7 @@ public class RerollFinder {
     public static void stop() {
         if (state != RerollState.IDLE) {
             HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN,
-                    "commands.trade_cycling_finder.stop.success"));
+                    "commands.lumentradecycling.stop.success"));
         }
         state = RerollState.IDLE;
         targetEnchantment = null;
@@ -96,14 +96,14 @@ public class RerollFinder {
         if (player == null || !(player.containerMenu instanceof MerchantMenu menu)) {
             // Screen got closed (or the player disconnected) mid-search.
             HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.RED,
-                    "commands.trade_cycling_finder.stop.screen-closed"));
+                    "commands.lumentradecycling.stop.screen-closed"));
             state = RerollState.IDLE;
             targetEnchantment = null;
             return;
         }
 
         HudUtils.overlayMessage(HudUtils.textTranslatable(ChatFormatting.GRAY,
-                "trade_cycling_finder.actionbar.status", tries), false);
+                "lumentradecycling.actionbar.status", tries), false);
 
         if (checkOffers(menu)) {
             return;
@@ -118,7 +118,7 @@ public class RerollFinder {
 
         if (!canCycle(menu)) {
             HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.RED,
-                    "commands.trade_cycling_finder.cannot-cycle"));
+                    "commands.lumentradecycling.cannot-cycle"));
             state = RerollState.IDLE;
             targetEnchantment = null;
             return;
@@ -178,11 +178,11 @@ public class RerollFinder {
         Minecraft mc = Minecraft.getInstance();
         mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1F));
         HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN,
-                "commands.trade_cycling_finder.found",
+                "commands.lumentradecycling.found",
                 targetEnchantment.value().description().getString(), targetLevel, slot + 1, tries));
         state = RerollState.IDLE;
         Minecraft.getInstance().gui.hud.setOverlayMessage(HudUtils.textTranslatable(ChatFormatting.GREEN,
-                "trade_cycling_finder.actionbar.found"), true);
+                "lumentradecycling.actionbar.found"), true);
     }
 
 }

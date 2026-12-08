@@ -1,7 +1,7 @@
-package dev.leivur.traderollfinder;
+package dev.lumenmc.tradecycling;
 
-import dev.leivur.traderollfinder.gui.RerollButton;
-import dev.leivur.traderollfinder.mixin.AbstractContainerScreenAccessor;
+import dev.lumenmc.tradecycling.gui.RerollButton;
+import dev.lumenmc.tradecycling.mixin.AbstractContainerScreenAccessor;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -11,17 +11,17 @@ import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class TradeRerollFinderMod implements ClientModInitializer {
+public class LumenTradeCyclingMod implements ClientModInitializer {
 
-    public static final String MOD_ID = "trade_cycling_finder";
-    public static final Logger LOGGER = LoggerFactory.getLogger("trade_cycling_finder");
+    public static final String MOD_ID = "lumentradecycling";
+    public static final Logger LOGGER = LoggerFactory.getLogger("lumentradecycling");
 
     @Override
     public void onInitializeClient() {
         if (!FabricLoader.getInstance().isModLoaded("trade_cycling")) {
             // Should never happen: fabric.mod.json hard-depends on it, but
             // fail loudly and safely instead of NoClassDefFoundError-ing later.
-            LOGGER.error("Trade Cycling is not loaded! Trade Reroll Finder cannot function without it.");
+            LOGGER.error("Trade Cycling is not loaded! Lumen Trade Cycling cannot function without it.");
             return;
         }
 
@@ -37,13 +37,13 @@ public class TradeRerollFinderMod implements ClientModInitializer {
             if (!(screen instanceof AbstractContainerScreenAccessor accessor)) {
                 return;
             }
-            // The player can hide or drag it (Mod Menu, LeivurUI, "Screen buttons").
-            dev.leivur.ui.overlay.ScreenButtons.add(screen, "traderollfinder:reroll",
-                    net.minecraft.network.chat.Component.translatable("gui.trade_cycling_finder.screen_button"),
+            // The player can hide or drag it (Mod Menu, LumenUI, "Screen buttons").
+            dev.lumenmc.ui.overlay.ScreenButtons.add(screen, "lumentradecycling:reroll",
+                    net.minecraft.network.chat.Component.translatable("gui.lumentradecycling.screen_button"),
                     new RerollButton(0, 0, merchantScreen),
                     () -> new int[]{accessor.getLeftPos() - RerollButton.WIDTH - 4, accessor.getTopPos() + 4});
         });
 
-        LOGGER.info("Trade Reroll Finder initialized.");
+        LOGGER.info("Lumen Trade Cycling initialized.");
     }
 }

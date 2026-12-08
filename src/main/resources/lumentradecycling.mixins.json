@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8.4",
-  "package": "dev.leivur.traderollfinder.mixin",
+  "package": "dev.lumenmc.tradecycling.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
     "AbstractContainerScreenAccessor"

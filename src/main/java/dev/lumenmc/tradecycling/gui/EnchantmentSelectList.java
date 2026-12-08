@@ -1,10 +1,10 @@
-package dev.leivur.traderollfinder.gui;
+package dev.lumenmc.tradecycling.gui;
 
-import dev.leivur.ui.layout.Rect;
-import dev.leivur.ui.logic.Paginator;
-import dev.leivur.ui.logic.Scroller;
-import dev.leivur.ui.theme.Palette;
-import dev.leivur.ui.widget.RowsWidget;
+import dev.lumenmc.ui.layout.Rect;
+import dev.lumenmc.ui.logic.Paginator;
+import dev.lumenmc.ui.logic.Scroller;
+import dev.lumenmc.ui.theme.Palette;
+import dev.lumenmc.ui.widget.RowsWidget;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Scrollable, searchable list of every enchantment in the registry (LeivurUI rows: scrollbar, keyboard, narration).
+ * Scrollable, searchable list of every enchantment in the registry (LumenUI rows: scrollbar, keyboard, narration).
  * Click a row, or move with the arrow keys and press Enter, to select it as the reroll target; the level and price are
  * chosen with the fields underneath the list in {@link EnchantRerollScreen}.
  */
