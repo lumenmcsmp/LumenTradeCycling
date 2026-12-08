@@ -4,6 +4,8 @@
   "commands.lumentradecycling.stop.success": "Búsqueda detenida.",
   "commands.lumentradecycling.stop.screen-closed": "Se cerró el menú de trades, la búsqueda se detuvo.",
   "commands.lumentradecycling.cannot-cycle": "No se puede reiniciar este trade ahora (el aldeano tiene XP acumulada o no tiene puesto de trabajo). Búsqueda detenida.",
+  "commands.lumentradecycling.no-answer": "El servidor no respondió al reinicio (¿el aldeano sigue teniendo su puesto de trabajo?). Búsqueda detenida.",
+  "commands.lumentradecycling.no-server-mod": "Este servidor no tiene Trade Cycling instalado. Búsqueda detenida.",
   "commands.lumentradecycling.found": "¡Encontré %s %s en el slot %s después de %s reinicios!",
   "commands.lumentradecycling.status.idle": "No se está buscando.",
   "commands.lumentradecycling.status.searching": "Buscando %s %s (%s reinicios hasta ahora)",

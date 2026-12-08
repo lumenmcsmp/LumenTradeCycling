@@ -31,7 +31,8 @@ break/place trick.
 - In-trade-screen button and enchantment picker, plus `/trf` commands
 - Stops on a match with a chat message and sound, and on closing the screen
   or when the trader can no longer be cycled for free
-- 250ms cooldown between rerolls
+- One reroll at a time: the next is sent only after the server answered the last,
+  at least 250ms apart
 
 ## How it works
 
@@ -41,9 +42,8 @@ offers: it sends a `CycleTradesPacket` to the server, which calls
 its own in-GUI cycle button does, and what Easy Villagers used to do).
 
 This mod is a thin client-side driver on top of that: while you have a
-trade screen open, it repeatedly sends that same packet (with a 250ms
-cooldown between attempts so it isn't hammering the server harder than a
-human mashing a button would) and checks the returned offers for the
+trade screen open, it repeatedly sends that same packet (only after the
+previous one was answered, and at least 250ms later) and checks the returned offers for the
 enchanted book you asked for. No lectern breaking, no axe durability loss,
 no villager teleporting - just the vanilla trade GUI, rerolled as fast as
 the server reasonably allows.
@@ -68,8 +68,7 @@ on the matching slot. If the trader has banked XP (so Trade Cycling can't
 cycle it for free) or you close the trade screen, the search stops and
 tells you why.
 
-Commands still work for setups where chat access matters less (e.g.
-scripting over a command block, or just preferring typing):
+There are also client commands:
 
 ```
 /trf search <enchantment> [level] [maxPrice]
@@ -80,6 +79,13 @@ scripting over a command block, or just preferring typing):
 `/lumentradecycling` (and the legacy `/traderollfinder`) alias to the same commands (`/trf`
 is the short form). Note these can't actually be typed while the trade
 screen has focus - use the in-GUI button for that case.
+
+## Changelog
+
+### 0.3.1
+
+- Fix: on a slow connection the wanted trade could be found and then replaced by a reroll that was already on its way.
+- Stops with a message if the server does not have Trade Cycling or does not answer.
 
 ## Building
 

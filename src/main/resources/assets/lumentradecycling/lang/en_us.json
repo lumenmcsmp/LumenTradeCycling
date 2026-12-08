@@ -4,6 +4,8 @@
   "commands.lumentradecycling.stop.success": "Stopped searching.",
   "commands.lumentradecycling.stop.screen-closed": "Trade menu was closed, search stopped.",
   "commands.lumentradecycling.cannot-cycle": "Can't reroll this trade right now (trader has banked XP or has no job site). Search stopped.",
+  "commands.lumentradecycling.no-answer": "The server did not answer the reroll (does the villager still have its job site?). Search stopped.",
+  "commands.lumentradecycling.no-server-mod": "This server does not have Trade Cycling installed. Search stopped.",
   "commands.lumentradecycling.found": "Found %s %s in slot %s after %s rerolls!",
   "commands.lumentradecycling.status.idle": "Not searching.",
   "commands.lumentradecycling.status.searching": "Searching for %s %s (%s rerolls so far)",

@@ -41,9 +41,8 @@ public class RerollFinder {
     public static int tries = 0;
     public static int matchedSlot = -1;
 
-    /** Minimum time between two reroll packets, so we don't instant-spam the server. */
-    private static final long REROLL_COOLDOWN_MS = 250L;
-    private static long lastRerollAtMs = 0L;
+    /** At most one reroll in flight, and never two closer than 250 ms; give up if the server stays silent. */
+    private static final RerollGate GATE = new RerollGate(250L, 5000L);
 
     public static boolean start(Holder<Enchantment> enchantment, int level, int maxBookPrice) {
         LocalPlayer player = Minecraft.getInstance().player;
@@ -61,7 +60,7 @@ public class RerollFinder {
         maxPrice = maxBookPrice;
         tries = 0;
         matchedSlot = -1;
-        lastRerollAtMs = 0L;
+        GATE.reset();
         state = RerollState.SEARCHING;
 
         HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN,
@@ -110,23 +109,32 @@ public class RerollFinder {
         }
 
         long now = System.currentTimeMillis();
-        if (now - lastRerollAtMs < REROLL_COOLDOWN_MS) {
-            // Still cooling down from the last reroll packet - the server
-            // hasn't necessarily even answered yet, let it catch up.
+        if (GATE.timedOut(menu.getOffers(), now)) {
+            giveUp("commands.lumentradecycling.no-answer");
+            return;
+        }
+        if (!GATE.maySend(menu.getOffers(), now)) {
             return;
         }
 
         if (!canCycle(menu)) {
-            HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.RED,
-                    "commands.lumentradecycling.cannot-cycle"));
-            state = RerollState.IDLE;
-            targetEnchantment = null;
+            giveUp("commands.lumentradecycling.cannot-cycle");
+            return;
+        }
+        if (!ClientPlayNetworking.canSend(CycleTradesPacket.CYCLE_TRADES)) {
+            giveUp("commands.lumentradecycling.no-server-mod");
             return;
         }
 
+        GATE.sent(menu.getOffers(), now);
         ClientPlayNetworking.send(new CycleTradesPacket());
         tries++;
-        lastRerollAtMs = now;
+    }
+
+    private static void giveUp(String reasonKey) {
+        HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.RED, reasonKey));
+        state = RerollState.IDLE;
+        targetEnchantment = null;
     }
 
     public static boolean canCycle(MerchantMenu menu) {
