@@ -2,7 +2,7 @@
 
 ![Trade Reroll Finder](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/LeivurGargiulo/TradeCyclingFinder/issues
+**Report issues to:** https://github.com/lumenmcsmp/TradeCyclingFinder/issues
 
 Automatically rerolls a villager's trades until a chosen enchantment and level
 shows up. A client-side Fabric mod for Minecraft 26.3 (Java 25).
@@ -43,7 +43,7 @@ enchanted book you asked for. No lectern breaking, no axe durability loss,
 no villager teleporting - just the vanilla trade GUI, rerolled as fast as
 the server reasonably allows.
 
-**Trade Cycling and [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI) (0.1.8 or newer) are hard dependencies** - install all three. Works for any
+**Trade Cycling and [LeivurUI](https://github.com/lumenmcsmp/LeivurUI) (0.1.8 or newer) are hard dependencies** - install all three. Works for any
 villager profession, not just librarians (whatever trade slot can hold the
 enchanted book you're after).
 
