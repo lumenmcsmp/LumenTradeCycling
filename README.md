@@ -2,7 +2,7 @@
 
 ![Lumen Trade Cycling](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/lumenmcsmp/TradeCyclingFinder/issues
+**Report issues to:** https://github.com/lumenmcsmp/LumenTradeCycling/issues
 
 Automatically rerolls a villager's trades until a chosen enchantment and level
 shows up. A client-side Fabric mod for Minecraft 26.3 (Java 25).
