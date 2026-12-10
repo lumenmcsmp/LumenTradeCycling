@@ -17,8 +17,6 @@ public class Commands {
 
     public static void registerCommands() {
         register("lumentradecycling");
-        register("traderollfinder"); // legacy alias
-        register("trf");
     }
 
     private static void register(String base) {
