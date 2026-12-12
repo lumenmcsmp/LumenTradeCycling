@@ -20,7 +20,7 @@ but the reroll is done through Trade Cycling instead of the lectern
 break/place trick.
 
 > **Renamed from Trade Reroll Finder (TradeCyclingFinder) in 0.3.0.** New mod id
-> `lumentradecycling`, package `dev.lumenmc.tradecycling`, jar `lumentradecycling-*.jar`.
+> `lumenui trade`, package `dev.lumenmc.tradecycling`, jar `lumentradecycling-*.jar`.
 > Remove the old `trade-cycling-finder` jar. The mod has no config file, so nothing
 > to migrate; positions of the screen button saved under the old id are reset.
 
@@ -28,7 +28,7 @@ break/place trick.
 
 - Automatic repeated rerolling instead of one manual click per reroll
 - Search for a specific enchantment, minimum level, and max emerald price
-- In-trade-screen button and enchantment picker, plus `/lumentradecycling` commands
+- In-trade-screen button and enchantment picker, plus `/lumenui trade` commands
 - Stops on a match with a chat message and sound, and on closing the screen
   or when the trader can no longer be cycled for free
 - One reroll at a time: the next is sent only after the server answered the last,
@@ -71,12 +71,12 @@ tells you why.
 There are also client commands:
 
 ```
-/lumentradecycling search <enchantment> [level] [maxPrice]
-/lumentradecycling stop
-/lumentradecycling status
+/lumenui trade search <enchantment> [level] [maxPrice]
+/lumenui trade stop
+/lumenui trade status
 ```
 
-`/lumentradecycling` (and the legacy `/traderollfinder`) alias to the same commands (`/lumentradecycling`
+`/lumenui trade` (and the legacy `/traderollfinder`) alias to the same commands (`/lumenui trade`
 is the short form). Note these can't actually be typed while the trade
 screen has focus - use the in-GUI button for that case.
 
@@ -106,7 +106,7 @@ since Trade Cycling already provides the server logic):
   tick loop, and injects `RerollButton` into every opened `MerchantScreen`.
 - `RerollFinder` - the actual search/reroll/match state machine (now with
   a time-based 250ms cooldown between reroll packets).
-- `Commands` - `/lumentradecycling search|stop|status` using Brigadier + `ResourceArgument`
+- `Commands` - `/lumenui trade search|stop|status` using Brigadier + `ResourceArgument`
   for enchantment lookup.
 - `HudUtils` - small chat/action-bar helpers.
 - `mixin/AbstractContainerScreenAccessor` - exposes `leftPos`/`topPos` (both

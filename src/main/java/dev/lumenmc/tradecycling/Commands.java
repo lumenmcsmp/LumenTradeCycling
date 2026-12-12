@@ -16,12 +16,12 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 public class Commands {
 
     public static void registerCommands() {
-        register("lumentradecycling");
+        register("trade");
     }
 
     private static void register(String base) {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            dispatcher.register(literal(base)
+            dispatcher.register(literal("lumenui").then(literal("trade")
                     .then(literal("search")
                             .then(argument("enchantment", ResourceArgument.resource(registryAccess, Registries.ENCHANTMENT))
                                     .executes(context -> {
@@ -53,7 +53,7 @@ public class Commands {
                         context.getSource().sendFeedback(statusMessage());
                         return 1;
                     }))
-            );
+            ));
         });
     }
 
